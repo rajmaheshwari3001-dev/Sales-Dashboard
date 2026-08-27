@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { ThemeToggle } from './ThemeToggle';
 import {
   LayoutDashboard,
   TrendingUp,
@@ -177,6 +178,9 @@ export const TopNav: React.FC<TopNavProps> = ({
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-accent-light' : ''}`} />
             </button>
+
+            {/* Theme Toggle */}
+            <ThemeToggle />
 
             {/* User avatar */}
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-rose flex items-center justify-center text-white text-[10px] font-bold shadow-glow-violet cursor-pointer">

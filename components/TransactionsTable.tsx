@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { 
   ArrowUpDown, 
   Download, 
@@ -99,6 +99,29 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({
     }
   };
 
+  const handleExportCSV = () => {
+    if (sorted.length === 0) return;
+    const headers = ['Order ID', 'Customer', 'Email', 'Date', 'Amount', 'Payment Method', 'Status'];
+    const csvContent = [
+      headers.join(','),
+      ...sorted.map(t => 
+        `${t.id},"${t.customer}",${t.email},"${t.date}",${t.amount},${t.paymentMethod},${t.status}`
+      )
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    if (link.download !== undefined) {
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', `transactions_export_${new Date().toISOString().split('T')[0]}.csv`);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  };
+
   return (
     <div className="surface-card rounded-2xl p-5">
       
@@ -131,7 +154,7 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({
 
           {/* Export Button */}
           <button 
-            onClick={() => alert('Exporting sales transactions CSV...')}
+            onClick={handleExportCSV}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg surface-elevated text-xs font-bold text-muted hover:text-luminous transition-all"
           >
             <Download className="w-3.5 h-3.5" /> Export
