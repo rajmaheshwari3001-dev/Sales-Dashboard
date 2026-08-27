@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #09090B;
+    color: #FAFAFA;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+  }
+
+  /* Violet-tinted selection */
+  ::selection {
+    background-color: rgba(139,92,246,0.35);
+    color: #FAFAFA;
+  }
+
+  /* Violet focus ring */
+  :focus-visible {
+    outline: 2px solid #8B5CF6;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ── Aurora Surface Utilities ────────────────────── */
+@layer components {
+  .surface-card {
+    background: #18181B;
+    border: 1px solid #27272A;
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+    transition: all 0.2s ease;
+  }
+
+  .surface-card-hover:hover {
+    background: #1E1E22;
+    border-color: #3F3F46;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .surface-elevated {
+    background: #1E1E22;
+    border: 1px solid #3F3F46;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 4px 8px rgba(0,0,0,0.3);
+  }
+
+  .surface-input {
+    background: #18181B;
+    border: 1px solid #27272A;
+    color: #FAFAFA;
+    border-radius: 0.75rem;
+    transition: all 0.2s ease;
+  }
+
+  .surface-input:focus {
+    border-color: rgba(139,92,246,0.5);
+    box-shadow: 0 0 0 3px rgba(139,92,246,0.12);
+    outline: none;
+  }
+
+  .surface-input::placeholder {
+    color: #71717A;
+  }
+
+  /* Gradient text: violet → rose */
+  .gradient-text {
+    background: linear-gradient(135deg, #8B5CF6, #F43F5E);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow border on hover */
+  .glow-border {
+    position: relative;
+  }
+  .glow-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(244,63,94,0.3));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .glow-border:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ── Dark Scrollbar ──────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139,92,246,0.35);
+  background-clip: padding-box;
+}
+
+/* ── Subtle Aurora ambient glow bg ───────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 600px 400px at 15% 10%, rgba(139,92,246,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 300px at 85% 85%, rgba(244,63,94,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 50% 50%, rgba(245,158,11,0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
