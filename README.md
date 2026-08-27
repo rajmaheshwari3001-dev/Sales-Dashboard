@@ -1,5 +1,9 @@
 # Sales Dashboard
 
+![Live Demo](https://img.shields.io/badge/Live_Demo-raj--sales--dashboard.vercel.app-blue?style=for-the-badge)
+
+[View Live Project](https://raj-sales-dashboard.vercel.app/)
+
 A modern, responsive, and dynamic Sales Dashboard built with Next.js, React, and Tailwind CSS.
 
 ## 🚀 Features
